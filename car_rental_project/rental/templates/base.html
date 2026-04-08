@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div>
+                <span class="nav-brand">Car Rental</span>
+            </div>
+            <div>
+                <a href="/">Home</a>
+                <a href="/cars/">Cars</a>
+                <a href="/booking/">Booking</a>
+                <a href="/history/">History</a>
+                {% if request.session.customer_id %}
+                    <a href="/logout/">Logout</a>
+                {% else %}
+                    <a href="/register/">Register</a>
+                    <a href="/login/">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+        <p>&copy; 2026 Car Rental Management System. All rights reserved.</p>
+    </footer>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Booking History</h2>
+{% for booking in bookings %}
+<div class="card">
+    <h3>Booking #{{ booking.id }}</h3>
+    <p><strong>Car:</strong> {{ booking.car }}</p>
+    <p><strong>Start Date:</strong> {{ booking.start_date }}</p>
+    <p><strong>End Date:</strong> {{ booking.end_date }}</p>
+    {% if not booking.payment_set.exists %}
+        <a href="{% url 'payment' booking.id %}" class="btn">Pay Now</a>
+    {% else %}
+        <p style="color: green;">Paid</p>
+    {% endif %}
+</div>
+{% empty %}
+<div class="card">
+    <p>No bookings found.</p>
+</div>
+{% endfor %}
+{% endblock %}

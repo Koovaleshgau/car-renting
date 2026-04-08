@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card hero-card">
+    <div class="hero-copy">
+        <h1>Welcome to Car Rental Management System</h1>
+        <p>Browse and reserve vehicles online with ease. Find the perfect car for your needs and enjoy a seamless booking experience.</p>
+        <div class="hero-actions">
+            <a href="/cars/" class="btn">Browse Cars</a>
+            <a href="/register/" class="btn">Get Started</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="hero-box">
+        </div>
+    </div>
+</div>
+<div class="card slider-card">
+    <h2>Featured Vehicles</h2>
+    <div class="slider" id="vehicleSlider">
+        <button class="slider-control prev" id="sliderPrev">&#10094;</button>
+        <div class="slider-track">
+            {% for car in slider_cars %}
+            <div class="slider-item">
+                <div class="slider-image">
+                    <img src="{{ car.image_url }}" alt="{{ car.brand }} {{ car.model }}">
+                </div>
+                <div class="slider-copy">
+                    <h3>{{ car.brand }} {{ car.model }}</h3>
+                    <p><strong>Category:</strong> {{ car.category }}</p>
+                    <p><strong>Price:</strong> ${{ car.price_per_day }} / day</p>
+                    <a href="/booking/" class="btn">Book Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="slider-control next" id="sliderNext">&#10095;</button>
+    </div>
+</div>
+<div class="card">
+    <h2>About Us</h2>
+    <ul>
+        <li>Wide selection of vehicles</li>
+        <li>Easy online booking</li>
+        <li>Secure payment processing</li>
+        <li>24/7 customer support</li>
+    </ul>
+</div>
+{% endblock %}

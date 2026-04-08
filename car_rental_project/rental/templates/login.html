@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Login</h2>
+{% if error %}
+<div class="card" style="background-color: #f8d7da; color: #721c24;">
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <p><input type="email" name="email" placeholder="Email" required></p>
+    <p><input type="password" name="password" placeholder="Password" required></p>
+    <button type="submit">Login</button>
+</form>
+<p>Don't have an account? <a href="/register/">Register here</a></p>
+{% endblock %}

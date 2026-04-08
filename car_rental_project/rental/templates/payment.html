@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Payment for Booking</h2>
+<div class="card">
+    <h3>Booking Details</h3>
+    <p><strong>Car:</strong> {{ booking.car }}</p>
+    <p><strong>Customer:</strong> {{ booking.customer }}</p>
+    <p><strong>Start Date:</strong> {{ booking.start_date }}</p>
+    <p><strong>End Date:</strong> {{ booking.end_date }}</p>
+    <p><strong>Rental Duration:</strong> {{ rental_days }} day{% if rental_days != 1 %}s{% endif %}</p>
+</div>
+<div class="card receipt-card">
+    <h3>Receipt</h3>
+    <p><strong>Daily Rate:</strong> ${{ booking.car.price_per_day }}</p>
+    <p><strong>Total Amount Due:</strong> ${{ total_due }}</p>
+</div>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Pay Now</button>
+</form>
+{% endblock %}

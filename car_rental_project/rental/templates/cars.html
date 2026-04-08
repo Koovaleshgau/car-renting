@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="cars-page">
+    <div class="cars-overlay">
+        <h2>Available Cars</h2>
+        <div class="car-grid">
+            {% for car in cars %}
+            <div class="card car-card">
+                <div class="car-image">
+                    <img src="{{ car.image_url }}" alt="{{ car.brand }} {{ car.model }}">
+                </div>
+                <div class="car-details">
+                    <h3>{{ car.brand }} {{ car.model }}</h3>
+                    <p><strong>Category:</strong> {{ car.category }}</p>
+                    <p><strong>Price per day:</strong> ${{ car.price_per_day }}</p>
+                    <p><strong>Status:</strong> {% if car.availability_status %}Available{% else %}Not Available{% endif %}</p>
+                </div>
+                <div class="car-actions">
+                    <a href="/booking/" class="btn">Book Now</a>
+                    <a href="/review/{{ car.id }}/" class="btn">Leave Review</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
