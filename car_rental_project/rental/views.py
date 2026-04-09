@@ -60,6 +60,7 @@ def booking(request):
             booking = form.save(commit=False)
             booking.customer = customer
             booking.save()
+            request.session['previous_page'] = request.META.get('HTTP_REFERER')
             return redirect('payment', booking_id=booking.id)
     else:
         form = BookingForm()
@@ -78,6 +79,8 @@ def payment(request, booking_id):
             payment = form.save(commit=False)
             payment.booking = booking
             payment.save()
+            booking.car.availability_status = False
+            booking.car.save()
             return redirect('home')
     else:
         form = PaymentForm(initial={'booking': booking, 'amount': total_due})
@@ -99,6 +102,16 @@ def history(request):
     if not customer_id:
         return redirect('login')
     customer = Customer.objects.get(id=customer_id)
+    if request.method == 'POST':
+        booking_id = request.POST.get('delete_booking_id')
+        if booking_id:
+            try:
+                booking = Booking.objects.get(id=booking_id, customer=customer)
+                booking.delete()
+                request.session.flush()
+                return redirect('home')
+            except Booking.DoesNotExist:
+                pass
     bookings = Booking.objects.filter(customer=customer)
     return render(request, 'history.html', {'bookings': bookings})
 
