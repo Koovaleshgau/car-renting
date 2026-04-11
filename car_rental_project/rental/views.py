@@ -110,8 +110,7 @@ def history(request):
             try:
                 booking = Booking.objects.get(id=booking_id, customer=customer)
                 booking.delete()
-                request.session.flush()
-                return redirect('home')
+                return redirect('history')
             except Booking.DoesNotExist:
                 pass
     bookings = Booking.objects.filter(customer=customer)
