@@ -5,6 +5,8 @@ from .forms import BookingForm, CustomerForm, PaymentForm, ReviewForm
 
 
 def get_car_image_url(car):
+    if car.image:
+        return car.image.url
     query = quote_plus(f"{car.brand} {car.model} car")
     return f"https://source.unsplash.com/featured/480x320?{query}"
 
