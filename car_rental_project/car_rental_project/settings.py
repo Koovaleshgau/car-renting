@@ -25,14 +25,19 @@ SECRET_KEY = "django-insecure-j@c+07c8i5w1v$%w2!*asoyx+tsx!0nax)i5*zk32&n=_8#1jt
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['*']
 
+import os
 CSRF_TRUSTED_ORIGINS = [
-    'http://localhost:8000',
-    'http://127.0.0.1:8000',
-    'https://localhost:8000',
-    'https://127.0.0.1:8000',
+    'http://localhost:5000',
+    'http://127.0.0.1:5000',
+    'https://localhost:5000',
 ]
+# Allow Replit proxy domains
+_replit_domain = os.environ.get('REPLIT_DEV_DOMAIN')
+if _replit_domain:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{_replit_domain}')
+    CSRF_TRUSTED_ORIGINS.append(f'https://*.{_replit_domain}')
 
 
 # Application definition
